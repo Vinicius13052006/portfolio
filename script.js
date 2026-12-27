@@ -1,5 +1,6 @@
 /* =========================================================
    PORTFÓLIO – edite os dados abaixo para personalizar
+   (as traduções para inglês e japonês ficam no i18n.js)
    ========================================================= */
 const CONFIG = {
   github:   'https://github.com/vinicius13052006',
@@ -95,8 +96,8 @@ const ICONS = {
 function renderSkills() {
   $('#skills').innerHTML = SKILLS.map((s) => `
     <article class="skill reveal" style="--c:${s.color};--w:${s.level}%">
-      <div class="skill__top"><span class="skill__icon">${s.short}</span><h3>${s.name}</h3></div>
-      <p>${s.desc}</p>
+      <div class="skill__top"><span class="skill__icon">${s.short}</span><h3 data-i18n>${s.name}</h3></div>
+      <p data-i18n>${s.desc}</p>
       <div class="bar" role="progressbar" aria-label="${s.name}" aria-valuenow="${s.level}" aria-valuemin="0" aria-valuemax="100"><span></span></div>
     </article>`).join('');
 }
@@ -104,21 +105,21 @@ function renderSkills() {
 function renderProjects() {
   const tags = ['Todos', ...new Set(PROJECTS.flatMap((p) => p.tags))];
   $('#filters').innerHTML = tags.map((t, i) =>
-    `<button class="filter${i ? '' : ' active'}" data-filter="${t}" role="tab" aria-selected="${!i}">${t}</button>`).join('');
+    `<button class="filter${i ? '' : ' active'}" data-filter="${t}" role="tab" aria-selected="${!i}" data-i18n>${t}</button>`).join('');
 
   $('#projects').innerHTML = PROJECTS.map((p, i) => `
     <article class="project reveal" data-tags="${p.tags.join(',')}">
-      <div class="project__media" data-open="${i}" role="button" tabindex="0" aria-label="Ver detalhes de ${p.title}">
+      <div class="project__media" data-open="${i}" role="button" tabindex="0" aria-label="Ver detalhes de ${p.title}" data-label="Ver detalhes" data-i18n-attr="aria-label data-label" data-i18n-x="${p.title}">
         <span class="project__num">0${i + 1}</span>
-        <img src="${p.img}" alt="Tela do projeto ${p.title}" loading="lazy">
+        <img src="${p.img}" alt="Tela do projeto ${p.title}" data-i18n-attr="alt" data-i18n-x="${p.title}" loading="lazy">
       </div>
       <div class="project__body">
         <h3 class="project__title">${p.title}</h3>
-        <p class="project__desc">${p.desc}</p>
+        <p class="project__desc" data-i18n>${p.desc}</p>
         <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
         <div class="project__actions">
-          <a href="${p.demo}" ${ext} class="btn btn--primary btn--sm">Ver projeto ↗</a>
-          <a href="${p.code}" ${ext} class="btn btn--ghost btn--sm">${ICONS.github.replace('<svg', '<svg width="16" height="16" fill="currentColor"')} Código</a>
+          <a href="${p.demo}" ${ext} class="btn btn--primary btn--sm" data-i18n>Ver projeto ↗</a>
+          <a href="${p.code}" ${ext} class="btn btn--ghost btn--sm">${ICONS.github.replace('<svg', '<svg width="16" height="16" fill="currentColor"')} <span data-i18n>Código</span></a>
         </div>
       </div>
     </article>`).join('');
@@ -143,7 +144,7 @@ function renderContact() {
     CONFIG.instagram && ['instagram', 'Instagram', CONFIG.instagram],
   ].filter(Boolean);
   $('#contactLinks').innerHTML = links.map(([icon, label, url], i) =>
-    `<a href="${url}" ${ext} class="btn ${i ? 'btn--ghost' : 'btn--primary'}">${ICONS[icon]} ${label}</a>`).join('');
+    `<a href="${url}" ${ext} class="btn ${i ? 'btn--ghost' : 'btn--primary'}">${ICONS[icon]} <span data-i18n>${label}</span></a>`).join('');
 }
 
 /* ---------- Modal ---------- */
@@ -153,12 +154,12 @@ function initModal() {
   const open = (i) => {
     const p = PROJECTS[i];
     lastFocus = document.activeElement;
-    $('#modalImg').src = p.img; $('#modalImg').alt = `Tela do projeto ${p.title}`;
+    $('#modalImg').src = p.img; $('#modalImg').alt = t('Tela do projeto {x}', p.title);
     $('#modalTitle').textContent = p.title;
-    $('#modalDesc').textContent = p.desc;
-    $('#modalFeatures').innerHTML = p.features.map((f) => `<li>${f}</li>`).join('');
+    $('#modalDesc').textContent = t(p.desc);
+    $('#modalFeatures').innerHTML = p.features.map((f) => `<li>${t(f)}</li>`).join('');
     $('#modalTags').innerHTML = p.tags.map((t) => `<span>${t}</span>`).join('');
-    $('#modalActions').innerHTML = `<a href="${p.demo}" ${ext} class="btn btn--primary">Ver projeto ao vivo ↗</a><a href="${p.code}" ${ext} class="btn btn--ghost">Ver código</a>`;
+    $('#modalActions').innerHTML = `<a href="${p.demo}" ${ext} class="btn btn--primary">${t('Ver projeto ao vivo ↗')}</a><a href="${p.code}" ${ext} class="btn btn--ghost">${t('Ver código')}</a>`;
     modal.hidden = false; document.body.classList.add('no-scroll');
     $('.modal__close', modal).focus();
   };
@@ -176,7 +177,7 @@ function initMenu() {
   const set = (open) => {
     nav.classList.toggle('open', open); burger.classList.toggle('active', open);
     header.classList.toggle('menu-open', open); document.body.classList.toggle('no-scroll', open);
-    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', t(open ? 'Fechar menu' : 'Abrir menu'));
   };
   burger.addEventListener('click', () => set(!nav.classList.contains('open')));
   $$('.nav__link').forEach((a) => a.addEventListener('click', () => set(false)));
@@ -238,6 +239,7 @@ function initGlow() {
 renderSkills();
 renderProjects();
 renderContact();
+initLang();
 initModal();
 initMenu();
 initTyping();
