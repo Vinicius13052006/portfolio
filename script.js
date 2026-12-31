@@ -7,7 +7,7 @@ const CONFIG = {
   linkedin: '',
   email: '',
   whatsapp: '5537999028982',
-  instagram: 'https://www.instagram.com/vinicm037',
+  instagram: 'https://www.instagram.com/vinicim037',
 };
 
 const ROLES = ['Front-End', 'Web', 'JavaScript', 'React'];
