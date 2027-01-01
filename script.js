@@ -7,7 +7,7 @@ const CONFIG = {
   linkedin: '',
   email: '',
   whatsapp: '5537999028982',
-  instagram: 'https://www.instagram.com/vinicim037',
+  instagram: 'https://www.instagram.com/vinicm037',
 };
 
 const ROLES = ['Front-End', 'Web', 'JavaScript', 'React'];
@@ -80,14 +80,14 @@ const PROJECTS = [
   {
     title: 'Weather App',
     img: 'img/clima-app.jpg',
-    desc: 'Aplicativo de clima desenvolvido com HTML, CSS e JavaScript, integrado à API OpenWeatherMap.',
+    desc: 'Aplicativo de clima desenvolvido com React, integrado à API OpenWeatherMap.',
     features: [
       'Busca de clima por nome da cidade',
       'Temperatura, descrição, umidade e velocidade do vento',
       'Integração com a API OpenWeatherMap',
       'Visual glassmorphism com efeito neon',
     ],
-    tags: ['HTML', 'CSS', 'JavaScript'],
+    tags: ['React', 'JavaScript', 'CSS'],
     demo: 'https://vinicius13052006.github.io/clima-app/',
     code: 'https://github.com/vinicius13052006/clima-app',
   },
@@ -135,6 +135,21 @@ const PROJECTS = [
     tags: ['HTML', 'CSS', 'JavaScript'],
     demo: 'https://vinicius13052006.github.io/dashboard/',
     code: 'https://github.com/Vinicius13052006/dashboard',
+  },
+
+  {
+    title: 'selecao de perfil',
+    img: 'img/selecao-de-perfil.jpg',
+    desc: 'Tela de seleção de perfil no estilo "Quem está assistindo?" dos serviços de streaming, com criação de perfis e avatares de anime.',
+    features: [
+      'Tela inspirada nas plataformas de streaming',
+      'Criação de novos perfis com nome e avatar',
+      'Animação e carregamento ao escolher um perfil',
+      'Página de boas-vindas com o perfil selecionado',
+    ],
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://vinicius13052006.github.io/selecao-de-perfil/',
+    code: 'https://github.com/vinicius13052006/selecao-de-perfil',
   },
 ];
 
