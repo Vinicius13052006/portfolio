@@ -117,8 +117,8 @@ const I18N = {
       'Navigation between pages (catalog, details and player)',
 
     // Weather App
-    'Aplicativo de clima desenvolvido com HTML, CSS e JavaScript, integrado à API OpenWeatherMap.':
-      'Weather app built with HTML, CSS and JavaScript, integrated with the OpenWeatherMap API.',
+    'Aplicativo de clima desenvolvido com React, integrado à API OpenWeatherMap.':
+      'Weather app built with React, integrated with the OpenWeatherMap API.',
 
     'Busca de clima por nome da cidade':
       'Weather search by city name',
@@ -179,6 +179,22 @@ const I18N = {
 
     'Desenvolvido com HTML, CSS e JavaScript':
       'Built with HTML, CSS and JavaScript',
+
+    // Profile Selection
+    'Tela de seleção de perfil no estilo "Quem está assistindo?" dos serviços de streaming, com criação de perfis e avatares de anime.':
+      '"Who\'s watching?" profile selection screen in the style of streaming services, with profile creation and anime avatars.',
+
+    'Tela inspirada nas plataformas de streaming':
+      'Screen inspired by streaming platforms',
+
+    'Criação de novos perfis com nome e avatar':
+      'New profile creation with name and avatar',
+
+    'Animação e carregamento ao escolher um perfil':
+      'Animation and loading when choosing a profile',
+
+    'Página de boas-vindas com o perfil selecionado':
+      'Welcome page showing the selected profile',
 
     // Contato e rodapé
     'Vamos conversar?': "Let's talk?",
@@ -310,8 +326,8 @@ const I18N = {
       'ページ間の移動（一覧、詳細、プレーヤー）',
 
     // Weather App
-    'Aplicativo de clima desenvolvido com HTML, CSS e JavaScript, integrado à API OpenWeatherMap.':
-      'HTML、CSS、JavaScriptで開発され、OpenWeatherMap APIと連携した天気アプリ。',
+    'Aplicativo de clima desenvolvido com React, integrado à API OpenWeatherMap.':
+      'Reactで開発され、OpenWeatherMap APIと連携した天気アプリ。',
 
     'Busca de clima por nome da cidade':
       '都市名で天気を検索',
@@ -372,6 +388,22 @@ const I18N = {
 
     'Desenvolvido com HTML, CSS e JavaScript':
       'HTML、CSS、JavaScriptで開発',
+
+    // Profile Selection
+    'Tela de seleção de perfil no estilo "Quem está assistindo?" dos serviços de streaming, com criação de perfis e avatares de anime.':
+      '動画配信サービスの「視聴するのは誰？」風のプロフィール選択画面。プロフィールの作成やアニメのアバター選択に対応。',
+
+    'Tela inspirada nas plataformas de streaming':
+      '動画配信サービスに着想を得た画面',
+
+    'Criação de novos perfis com nome e avatar':
+      '名前とアバターを選んで新しいプロフィールを作成',
+
+    'Animação e carregamento ao escolher um perfil':
+      'プロフィール選択時のアニメーションとローディング表示',
+
+    'Página de boas-vindas com o perfil selecionado':
+      '選択したプロフィールを表示するウェルカムページ',
 
     // Contato e rodapé
     'Vamos conversar?': 'お話ししませんか？',
